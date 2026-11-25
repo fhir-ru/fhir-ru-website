@@ -26,6 +26,7 @@ RuCore/RuAmb, проверки и подготовка перехода с су�
 - [Решение о границах](../../decisions/ADR-001-website-boundaries.md).
 - [Статус](status.md).
 - [Backlog](backlog.md).
+- [Карта материалов и старых адресов](materials-map.md).
 - [Критерии успеха](success_criteria.md).
 - [Риски](risks.md).
 - [Журнал начала работ](log/2026-11-25.md).
