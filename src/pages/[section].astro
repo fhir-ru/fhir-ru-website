@@ -1,0 +1,31 @@
+---
+import Site from '../layouts/Site.astro';
+import { directories } from '../lib/site';
+
+export function getStaticPaths() {
+  return Object.entries(directories).map(([section, directory]) => ({
+    params: { section },
+    props: { directory },
+  }));
+}
+
+const { directory } = Astro.props;
+---
+<Site title={directory.title} description={directory.description}>
+  <div class="wrap subpage">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">{directory.title}</span></nav>
+    <header class="page-heading">
+      <h1>{directory.title}</h1>
+      <p>{directory.description}</p>
+    </header>
+    <div class="card-grid directory-grid">
+      {directory.entries.map(entry => (
+        <article class="card directory-card">
+          <p class="tagline">{entry.detail}</p>
+          <h2><a href={entry.href}>{entry.title} <span class="arrow" aria-hidden="true">{entry.href.startsWith('/') ? '→' : '↗'}</span></a></h2>
+          <p>{entry.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</Site>

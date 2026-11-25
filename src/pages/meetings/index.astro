@@ -1,0 +1,70 @@
+---
+import Site from '../../layouts/Site.astro';
+import { formatMeetingDate, getMeetings } from '../../lib/meetings';
+
+const meetings = await getMeetings();
+const groups = [...new Set(meetings.map(meeting => meeting.data.group))];
+---
+<Site title="Встречи" description="Архив протоколов и записей рабочих групп FHIR RU.">
+  <div class="wrap subpage">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Встречи</span></nav>
+    <header class="page-heading">
+      <h1>Встречи</h1>
+      <p>Протоколы, решения и видеозаписи рабочих групп FHIR RU.</p>
+    </header>
+    <form id="meeting-filters" class="filters" hidden aria-label="Поиск по архиву">
+      <label>Тема или дата
+        <input id="meeting-query" type="search" placeholder="Например, RuCore" />
+      </label>
+      <label>Рабочая группа
+        <select id="meeting-group">
+          <option value="">Все группы</option>
+          {groups.map(group => <option value={group}>{group}</option>)}
+        </select>
+      </label>
+      <button type="reset" class="button secondary">Сбросить</button>
+    </form>
+    <p id="meeting-status" class="empty-state" role="status" hidden></p>
+    <ul class="meeting-list archive-list">
+      {meetings.map(({ id, data }) => (
+        <li data-meeting data-group={data.group} data-search={`${data.title} ${data.group} ${data.date} ${formatMeetingDate(data.date)} ${data.summary}`}>
+          <time datetime={data.date}>{formatMeetingDate(data.date)}</time>
+          <div>
+            <a href={`/meetings/${id}/`}>{data.title}</a>
+            <p>{data.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#meeting-filters')!;
+    const query = document.querySelector<HTMLInputElement>('#meeting-query')!;
+    const group = document.querySelector<HTMLSelectElement>('#meeting-group')!;
+    const status = document.querySelector<HTMLParagraphElement>('#meeting-status')!;
+    const rows = [...document.querySelectorAll<HTMLLIElement>('[data-meeting]')];
+
+    function applyFilters() {
+      const search = query.value.trim().toLocaleLowerCase('ru');
+      let matches = 0;
+
+      for (const row of rows) {
+        const titleMatches = (row.dataset.search ?? '').toLocaleLowerCase('ru').includes(search);
+        const groupMatches = group.value === '' || row.dataset.group === group.value;
+        row.hidden = !titleMatches || !groupMatches;
+        if (!row.hidden) matches++;
+      }
+
+      status.hidden = matches > 0;
+      status.textContent = matches === 0 ? 'Встречи не найдены. Измените запрос или сбросьте фильтры.' : '';
+    }
+
+    form.hidden = false;
+    query.addEventListener('input', applyFilters);
+    group.addEventListener('change', applyFilters);
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('reset', () => requestAnimationFrame(applyFilters));
+    window.addEventListener('pageshow', applyFilters);
+    applyFilters();
+  </script>
+</Site>

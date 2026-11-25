@@ -1,0 +1,35 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../lib/site';
+---
+<Site title="Спецификации" description="Российские руководства по реализации и базовый стандарт HL7 FHIR.">
+  <div class="wrap subpage">
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Спецификации</span></nav>
+    <header class="page-heading">
+      <h1>Спецификации</h1>
+      <p>Руководства по применению FHIR в России и материалы базового стандарта.</p>
+    </header>
+    <div class="card-grid guide-grid">
+      {guides.map(guide => (
+        <article class="card directory-card guide-card" id={guide.name.toLowerCase()}>
+          <p class="tagline">FHIR R5</p>
+          <h2>{guide.name}</h2>
+          <p>{guide.description}</p>
+          <div class="actions guide-actions">
+            <a class="button secondary" href={guide.ci} aria-label={`Текущая сборка ${guide.name}`}>Текущая сборка <span aria-hidden="true">↗</span></a>
+            {guide.history && <a href={guide.history}>История изменений <span aria-hidden="true">↗</span></a>}
+          </div>
+        </article>
+      ))}
+    </div>
+    <section class="subsection" aria-labelledby="other-standards">
+      <h2 id="other-standards">Другие материалы</h2>
+      <ul class="resource-list">
+        <li><a href="https://hl7.org/fhir/">Базовый стандарт HL7 FHIR <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://build.fhir.org/ig/fhir-ru/Ru-SEMD/">Ru SEMD <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://drive.google.com/file/d/1NrLDgdBLiE3bNwcDyly22fmIwQwTIbT-/view">Проект ГОСТ по применению HL7 FHIR <span aria-hidden="true">↗</span></a></li>
+        <li><a href="/spec/">Русскоязычные переводы <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </section>
+  </div>
+</Site>
