@@ -1,4 +1,5 @@
 ---
+import fhirLogo from '../assets/hl7-fhir.png';
 import NavigationLinks from '../components/NavigationLinks.astro';
 import { navigationGroups, siteHref } from '../lib/site';
 import '../styles/site.css';
@@ -23,7 +24,10 @@ const path = Astro.url.pathname;
     <a class="skip" href="#main">К содержанию</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="wordmark" href={siteHref('/')} aria-label="FHIR.ru — главная">FHIR<span>.ru</span></a>
+        <a class="site-brand" href={siteHref('/')} aria-label="HL7 FHIR Россия — главная">
+          <img src={fhirLogo.src} width={fhirLogo.width} height={fhirLogo.height} alt="" />
+          <span>Россия</span>
+        </a>
         <nav class="desktop-menu" aria-label="Основное меню">
           {navigationGroups.map(({ label, links }) => (
             <details class="menu-group" data-menu-disclosure>
@@ -53,6 +57,7 @@ const path = Astro.url.pathname;
         <a class="wordmark" href={siteHref('/')} aria-label="FHIR.ru — главная">FHIR<span>.ru</span></a>
         <span>Российское сообщество HL7 FHIR</span>
         <a href="https://github.com/fhir-ru">GitHub <span aria-hidden="true">↗</span></a>
+        <small class="trademark-notice">HL7®, FHIR® и эмблема с пламенем — зарегистрированные товарные знаки Health Level Seven International. Использование знаков не означает одобрения материалов сайта со стороны HL7 International.</small>
       </div>
     </footer>
     <script>
