@@ -4,13 +4,45 @@ export function siteHref(href: string) {
   return href.startsWith('/') && !href.startsWith('//') ? `${base}${href}` : href;
 }
 
-export const navigation = [
+export const fhirSpecificationHref = 'https://hl7.org/fhir/';
+const communityChatHref = 'https://t.me/fhir_ru';
+
+export const homeSections = [
   { label: 'Спецификации', href: '/ig/' },
   { label: 'Встречи', href: '/meetings/' },
   { label: 'Обучение', href: '/what-is-fhir/' },
   { label: 'Продукты', href: '/apps/' },
   { label: 'Переводы', href: '/spec/' },
   { label: 'Сообщество', href: '/community/' },
+];
+
+export const navigationGroups = [
+  {
+    label: 'FHIR в мире',
+    links: [
+      { label: 'Базовая спецификация HL7 FHIR', href: fhirSpecificationHref },
+      { label: 'Обучение', href: '/what-is-fhir/' },
+      { label: 'Международный чат', href: 'https://chat.fhir.org/' },
+    ],
+  },
+  {
+    label: 'FHIR в России',
+    links: [
+      { label: 'Каталог спецификаций', href: '/ig/' },
+      { label: 'RuCore', href: '/ig/#rucore' },
+      { label: 'RuAmb', href: '/ig/#ruamb' },
+      { label: 'Продукты', href: '/apps/' },
+      { label: 'Переводы', href: '/spec/' },
+    ],
+  },
+  {
+    label: 'Сообщество',
+    links: [
+      { label: 'О сообществе', href: '/community/' },
+      { label: 'Протоколы встреч', href: '/meetings/' },
+      { label: 'Чат в Telegram', href: communityChatHref },
+    ],
+  },
 ];
 
 export const guides = [
@@ -65,8 +97,9 @@ export const directories: Record<string, Directory> = {
     description: 'Присоединяйтесь к обсуждению FHIR и работе над российскими руководствами.',
     entries: [
       { title: 'Встречи сообщества', detail: 'Протоколы и записи', description: 'Темы встреч, обсуждения рабочих групп, решения и видеозаписи.', href: '/meetings/' },
-      { title: 'Чат FHIR RU', detail: 'Telegram', description: 'Обсуждение вопросов внедрения и новости сообщества.', href: 'https://t.me/fhir_ru' },
-      { title: 'Проекты сообщества', detail: 'GitHub', description: 'Исходники руководств, обсуждения и история изменений.', href: 'https://github.com/fhir-ru' },
+      { title: 'Чат FHIR RU', detail: 'Telegram', description: 'Обсуждение вопросов внедрения и новости сообщества.', href: communityChatHref },
+      { title: 'Проекты сообщества', detail: 'GitHub', description: 'Исходники руководств и история изменений.', href: 'https://github.com/fhir-ru' },
+      { title: 'Дискуссии сообщества', detail: 'GitHub Discussions', description: 'Вопросы по реализации FHIR и обсуждения рабочих групп.', href: 'https://github.com/fhir-ru/core/discussions' },
     ],
   },
 };

@@ -35,8 +35,18 @@ p { line-height: 1.6; }
 .wordmark { flex: none; font-weight: 850; font-size: 25px; letter-spacing: -.075em; text-decoration: none; }
 .wordmark span { color: var(--accent); }
 .desktop-menu { display: flex; align-items: center; gap: clamp(13px, 2vw, 29px); }
-.desktop-menu a, .mobile-menu a { font-size: 14px; font-weight: 650; text-decoration: none; }
-.desktop-menu a[aria-current], .mobile-menu a[aria-current] { color: var(--accent-dark); text-decoration: underline; text-underline-offset: .4em; }
+.menu-group { position: relative; }
+.menu-group summary, .mobile-menu summary { display: flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 720; cursor: pointer; list-style: none; }
+.menu-group summary::-webkit-details-marker, .mobile-menu summary::-webkit-details-marker { display: none; }
+.menu-group summary span, .mobile-menu summary span { width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); }
+.menu-group[open] summary span, .mobile-menu[open] summary span { transform: rotate(225deg); }
+.menu-group[open] summary, .menu-group:has(a[aria-current]) summary { color: var(--accent-dark); }
+.navigation-links { margin: 0; padding: 0; list-style: none; }
+.menu-group .navigation-links { position: absolute; inset: calc(100% + 6px) 0 auto auto; min-width: 245px; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 10px 20px #18263714; }
+.navigation-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 5px; font-size: 14px; font-weight: 650; text-decoration: none; }
+.navigation-links a:hover { background: var(--page); }
+.navigation-links a[aria-current] { color: var(--accent-dark); text-decoration: underline; text-underline-offset: .35em; }
+.navigation-links span { color: var(--accent); }
 .mobile-menu { display: none; }
 
 .home-hero { background: #eef1f6; border-bottom: 1px solid var(--line); }
@@ -80,6 +90,7 @@ p { line-height: 1.6; }
 .page-heading > p:not(.eyebrow) { margin-top: 13px; color: var(--muted); font-size: clamp(16px, 2vw, 20px); }
 .page-heading .eyebrow { margin-bottom: 10px; }
 .directory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.directory-grid:where(:has(> :nth-child(4):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .directory-card { padding: clamp(18px, 3vw, 30px); }
 .directory-card h2 { margin: 8px 0; font-size: clamp(20px, 2.6vw, 28px); }
@@ -120,12 +131,10 @@ p { line-height: 1.6; }
   .header-inner { min-height: 60px; }
   .desktop-menu { display: none; }
   .mobile-menu { display: block; }
-  .mobile-menu summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; min-height: 42px; font-weight: 720; }
-  .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu summary span { width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); }
-  .mobile-menu[open] summary span { transform: rotate(225deg); }
-  .mobile-menu nav { position: absolute; inset: 100% 0 auto; display: grid; gap: 2px; padding: 8px var(--gutter) 14px; background: var(--surface); border-block: 1px solid var(--line); box-shadow: 0 10px 20px #18263714; }
-  .mobile-menu a { min-height: 42px; padding: 10px 0; }
+  .mobile-menu nav { position: absolute; inset: 100% 0 auto; max-height: calc(100vh - 61px); max-height: calc(100dvh - 61px); overflow: auto; overscroll-behavior: contain; padding: 4px var(--gutter) 12px; background: var(--surface); border-block: 1px solid var(--line); box-shadow: 0 10px 20px #18263714; }
+  .mobile-menu section { padding-block: 10px 4px; }
+  .mobile-menu section + section { border-top: 1px solid var(--line); }
+  .mobile-menu h2 { margin: 3px 12px; color: var(--accent-dark); font-size: .8rem; letter-spacing: 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 44px; }
   .section-grid, .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

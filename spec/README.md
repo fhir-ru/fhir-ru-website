@@ -11,7 +11,7 @@
 
 ## Точки входа
 
-- [Спецификация сайта v0.2](architecture/website_v1.md).
+- [Спецификация сайта](architecture/website_v1.md).
 - [Решения](decisions/README.md).
 - [Рабочий процесс](procedures/process_policy.md).
 - [Проверки](procedures/testing_policy.md).

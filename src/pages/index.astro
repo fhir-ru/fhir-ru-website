@@ -1,6 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
-import { navigation, siteHref } from '../lib/site';
+import { homeSections, siteHref } from '../lib/site';
 import { formatMeetingDate, getMeetings } from '../lib/meetings';
 
 const meetings = await getMeetings();
@@ -39,7 +39,7 @@ const descriptions = [
   <section class="wrap home-section" aria-labelledby="sections-title">
     <h2 id="sections-title">Материалы сообщества</h2>
     <div class="card-grid section-grid">
-      {navigation.map((item, i) => (
+      {homeSections.map((item, i) => (
         <a class="card section-card" href={siteHref(item.href)}>
           <strong>{item.label}</strong><span aria-hidden="true">↗</span>
           <p>{descriptions[i]}</p>

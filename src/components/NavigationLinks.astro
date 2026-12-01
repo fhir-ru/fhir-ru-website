@@ -1,0 +1,24 @@
+---
+import { siteHref } from '../lib/site';
+
+interface Props {
+  links: { label: string; href: string }[];
+}
+
+const { links } = Astro.props;
+const path = Astro.url.pathname;
+---
+<ul class="navigation-links">
+  {links.map(({ label, href }) => {
+    const url = siteHref(href);
+    const current = path === url ? 'page' : path.startsWith(url) ? 'location' : undefined;
+    return (
+      <li>
+        <a href={url} aria-current={current}>
+          {label}
+          {href.startsWith('https://') && <span aria-hidden="true">↗</span>}
+        </a>
+      </li>
+    );
+  })}
+</ul>

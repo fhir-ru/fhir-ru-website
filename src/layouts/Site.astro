@@ -1,5 +1,6 @@
 ---
-import { navigation, siteHref } from '../lib/site';
+import NavigationLinks from '../components/NavigationLinks.astro';
+import { navigationGroups, siteHref } from '../lib/site';
 import '../styles/site.css';
 
 interface Props {
@@ -9,7 +10,6 @@ interface Props {
 
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
-const active = (href: string) => path.startsWith(siteHref(href));
 ---
 <!doctype html>
 <html lang="ru">
@@ -25,15 +25,21 @@ const active = (href: string) => path.startsWith(siteHref(href));
       <div class="wrap header-inner">
         <a class="wordmark" href={siteHref('/')} aria-label="FHIR.ru — главная">FHIR<span>.ru</span></a>
         <nav class="desktop-menu" aria-label="Основное меню">
-          {navigation.map(item => (
-            <a href={siteHref(item.href)} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>
+          {navigationGroups.map(({ label, links }) => (
+            <details class="menu-group" data-menu-disclosure>
+              <summary>{label} <span aria-hidden="true"></span></summary>
+              <NavigationLinks links={links} />
+            </details>
           ))}
         </nav>
-        <details class="mobile-menu">
+        <details class="mobile-menu" data-menu-disclosure>
           <summary>Меню <span aria-hidden="true"></span></summary>
           <nav aria-label="Основное меню">
-            {navigation.map(item => (
-              <a href={siteHref(item.href)} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>
+            {navigationGroups.map(({ label, links }) => (
+              <section>
+                <h2>{label}</h2>
+                <NavigationLinks links={links} />
+              </section>
             ))}
           </nav>
         </details>
@@ -49,5 +55,29 @@ const active = (href: string) => path.startsWith(siteHref(href));
         <a href="https://github.com/fhir-ru">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
+    <script>
+      const menus = document.querySelectorAll<HTMLDetailsElement>('[data-menu-disclosure]');
+
+      document.addEventListener('click', event => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        for (const menu of menus) {
+          if (menu.open && (!menu.contains(target) || target.closest('a'))) {
+            menu.open = false;
+          }
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !(event.target instanceof Element)) return;
+
+        const menu = event.target.closest<HTMLDetailsElement>('[data-menu-disclosure][open]');
+        if (!menu) return;
+
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      });
+    </script>
   </body>
 </html>

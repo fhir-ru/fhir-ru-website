@@ -1,6 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { guides, siteHref } from '../../lib/site';
+import { fhirSpecificationHref, guides, siteHref } from '../../lib/site';
 ---
 <Site title="Спецификации" description="Российские руководства по реализации и базовый стандарт HL7 FHIR.">
   <div class="wrap subpage">
@@ -11,7 +11,7 @@ import { guides, siteHref } from '../../lib/site';
     </header>
     <div class="card-grid guide-grid">
       {guides.map(guide => (
-        <article class="card directory-card guide-card" id={guide.name.toLowerCase()}>
+        <article class="card directory-card guide-card" id={guide.name.toLowerCase()} tabindex="-1">
           <p class="tagline">FHIR R5</p>
           <h2>{guide.name}</h2>
           <p>{guide.description}</p>
@@ -25,7 +25,7 @@ import { guides, siteHref } from '../../lib/site';
     <section class="subsection" aria-labelledby="other-standards">
       <h2 id="other-standards">Другие материалы</h2>
       <ul class="resource-list">
-        <li><a href="https://hl7.org/fhir/">Базовый стандарт HL7 FHIR <span aria-hidden="true">↗</span></a></li>
+        <li><a href={fhirSpecificationHref}>Базовый стандарт HL7 FHIR <span aria-hidden="true">↗</span></a></li>
         <li><a href="https://build.fhir.org/ig/fhir-ru/Ru-SEMD/">Ru SEMD <span aria-hidden="true">↗</span></a></li>
         <li><a href="https://drive.google.com/file/d/1NrLDgdBLiE3bNwcDyly22fmIwQwTIbT-/view">Проект ГОСТ по применению HL7 FHIR <span aria-hidden="true">↗</span></a></li>
         <li><a href={siteHref('/spec/')}>Русскоязычные переводы <span aria-hidden="true">→</span></a></li>
