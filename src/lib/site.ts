@@ -1,3 +1,9 @@
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+export function siteHref(href: string) {
+  return href.startsWith('/') && !href.startsWith('//') ? `${base}${href}` : href;
+}
+
 export const navigation = [
   { label: 'Спецификации', href: '/ig/' },
   { label: 'Встречи', href: '/meetings/' },

@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import { formatMeetingDate, getMeetings } from '../../lib/meetings';
+import { siteHref } from '../../lib/site';
 
 export async function getStaticPaths() {
   return (await getMeetings()).map(meeting => ({
@@ -17,7 +18,7 @@ const date = formatMeetingDate(data.date);
 ---
 <Site title={`${data.title} · ${date}`} description={data.summary}>
   <div class="wrap subpage">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/meetings/">Встречи</a><span aria-hidden="true">/</span><time datetime={data.date} aria-current="page">{date}</time></nav>
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href={siteHref('/')}>Главная</a><span aria-hidden="true">/</span><a href={siteHref('/meetings/')}>Встречи</a><span aria-hidden="true">/</span><time datetime={data.date} aria-current="page">{date}</time></nav>
     <article class="protocol">
       <header class="page-heading">
         <p class="eyebrow"><time datetime={data.date}>{date}</time></p>

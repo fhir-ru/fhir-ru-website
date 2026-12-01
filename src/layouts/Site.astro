@@ -1,5 +1,5 @@
 ---
-import { navigation } from '../lib/site';
+import { navigation, siteHref } from '../lib/site';
 import '../styles/site.css';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
-const active = (href: string) => path.startsWith(href);
+const active = (href: string) => path.startsWith(siteHref(href));
 ---
 <!doctype html>
 <html lang="ru">
@@ -17,23 +17,23 @@ const active = (href: string) => path.startsWith(href);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {description && <meta name="description" content={description} />}
-    <title>{path === '/' ? title : `${title} — FHIR.ru`}</title>
+    <title>{path === siteHref('/') ? title : `${title} — FHIR.ru`}</title>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="wordmark" href="/" aria-label="FHIR.ru — главная">FHIR<span>.ru</span></a>
+        <a class="wordmark" href={siteHref('/')} aria-label="FHIR.ru — главная">FHIR<span>.ru</span></a>
         <nav class="desktop-menu" aria-label="Основное меню">
           {navigation.map(item => (
-            <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>
+            <a href={siteHref(item.href)} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
         <details class="mobile-menu">
           <summary>Меню <span aria-hidden="true"></span></summary>
           <nav aria-label="Основное меню">
             {navigation.map(item => (
-              <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>
+              <a href={siteHref(item.href)} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>
             ))}
           </nav>
         </details>
@@ -44,7 +44,7 @@ const active = (href: string) => path.startsWith(href);
     </main>
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <a class="wordmark" href="/" aria-label="FHIR.ru — главная">FHIR<span>.ru</span></a>
+        <a class="wordmark" href={siteHref('/')} aria-label="FHIR.ru — главная">FHIR<span>.ru</span></a>
         <span>Российское сообщество HL7 FHIR</span>
         <a href="https://github.com/fhir-ru">GitHub <span aria-hidden="true">↗</span></a>
       </div>

@@ -1,6 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
-import { navigation } from '../lib/site';
+import { navigation, siteHref } from '../lib/site';
 import { formatMeetingDate, getMeetings } from '../lib/meetings';
 
 const meetings = await getMeetings();
@@ -21,16 +21,16 @@ const descriptions = [
         <h1>FHIR в России</h1>
         <p class="hero-copy">Стандарт обмена медицинскими данными, российские руководства по реализации и опыт их применения.</p>
         <div class="actions">
-          <a class="button primary" href="/ig/">Открыть спецификации <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="/what-is-fhir/">Познакомиться с FHIR</a>
+          <a class="button primary" href={siteHref('/ig/')}>Открыть спецификации <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href={siteHref('/what-is-fhir/')}>Познакомиться с FHIR</a>
         </div>
       </div>
       <aside class="hero-panel" aria-labelledby="guides-title">
         <p id="guides-title" class="eyebrow">Руководства по реализации</p>
-        <a href="/ig/#rucore">
+        <a href={siteHref('/ig/#rucore')}>
           <span><strong>RuCore</strong><small>Базовые профили для России</small></span><span aria-hidden="true">↗</span>
         </a>
-        <a href="/ig/#ruamb">
+        <a href={siteHref('/ig/#ruamb')}>
           <span><strong>RuAmb</strong><small>Амбулаторные СЭМД на FHIR</small></span><span aria-hidden="true">↗</span>
         </a>
       </aside>
@@ -40,7 +40,7 @@ const descriptions = [
     <h2 id="sections-title">Материалы сообщества</h2>
     <div class="card-grid section-grid">
       {navigation.map((item, i) => (
-        <a class="card section-card" href={item.href}>
+        <a class="card section-card" href={siteHref(item.href)}>
           <strong>{item.label}</strong><span aria-hidden="true">↗</span>
           <p>{descriptions[i]}</p>
         </a>
@@ -50,11 +50,11 @@ const descriptions = [
   <section class="wrap home-section recent" aria-labelledby="recent-title">
     <div class="section-heading">
       <h2 id="recent-title">Протоколы встреч</h2>
-      <a href="/meetings/">К архиву <span aria-hidden="true">→</span></a>
+      <a href={siteHref('/meetings/')}>К архиву <span aria-hidden="true">→</span></a>
     </div>
     <ul class="meeting-list">
       {meetings.slice(0, 2).map(({ id, data }) => (
-        <li><time datetime={data.date}>{formatMeetingDate(data.date)}</time><a href={`/meetings/${id}/`}>{data.title}</a></li>
+        <li><time datetime={data.date}>{formatMeetingDate(data.date)}</time><a href={siteHref(`/meetings/${id}/`)}>{data.title}</a></li>
       ))}
     </ul>
   </section>

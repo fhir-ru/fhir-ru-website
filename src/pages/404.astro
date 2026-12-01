@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import { siteHref } from '../lib/site';
 ---
 <Site title="Страница не найдена">
   <section class="wrap subpage">
@@ -7,6 +8,6 @@ import Site from '../layouts/Site.astro';
       <h1>Страница не найдена</h1>
       <p>Проверьте адрес или перейдите к нужному разделу из меню.</p>
     </header>
-    <a class="button primary" href="/">На главную <span aria-hidden="true">→</span></a>
+    <a class="button primary" href={siteHref('/')}>На главную <span aria-hidden="true">→</span></a>
   </section>
 </Site>

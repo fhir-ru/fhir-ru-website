@@ -1,13 +1,14 @@
 ---
 import Site from '../../layouts/Site.astro';
 import { formatMeetingDate, getMeetings } from '../../lib/meetings';
+import { siteHref } from '../../lib/site';
 
 const meetings = await getMeetings();
 const groups = [...new Set(meetings.map(meeting => meeting.data.group))];
 ---
 <Site title="Встречи" description="Архив протоколов и записей рабочих групп FHIR RU.">
   <div class="wrap subpage">
-    <nav class="crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Встречи</span></nav>
+    <nav class="crumbs" aria-label="Хлебные крошки"><a href={siteHref('/')}>Главная</a><span aria-hidden="true">/</span><span aria-current="page">Встречи</span></nav>
     <header class="page-heading">
       <h1>Встречи</h1>
       <p>Протоколы, решения и видеозаписи рабочих групп FHIR RU.</p>
@@ -30,7 +31,7 @@ const groups = [...new Set(meetings.map(meeting => meeting.data.group))];
         <li data-meeting data-group={data.group} data-search={`${data.title} ${data.group} ${data.date} ${formatMeetingDate(data.date)} ${data.summary}`}>
           <time datetime={data.date}>{formatMeetingDate(data.date)}</time>
           <div>
-            <a href={`/meetings/${id}/`}>{data.title}</a>
+            <a href={siteHref(`/meetings/${id}/`)}>{data.title}</a>
             <p>{data.summary}</p>
           </div>
         </li>
