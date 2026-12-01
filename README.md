@@ -5,6 +5,7 @@
 FHIR под каноническими адресами на `https://fhir.ru`.
 
 Репозиторий: [fhir-ru/fhir-ru-website](https://github.com/fhir-ru/fhir-ru-website).
+Открытый [предпросмотр прототипа](https://fhir-ru.github.io/fhir-ru-website/).
 
 ## Начало работы
 
