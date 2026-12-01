@@ -1,4 +1,5 @@
 ---
+import CommunityCollage from '../components/CommunityCollage.astro';
 import Hl7RussiaCard from '../components/Hl7RussiaCard.astro';
 import Site from '../layouts/Site.astro';
 import { directories, siteHref } from '../lib/site';
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 
 const { directory } = Astro.props;
 const { section } = Astro.params;
+const isCommunity = section === 'community';
 ---
 <Site title={directory.title} description={directory.description}>
   <div class="wrap subpage">
@@ -20,15 +22,51 @@ const { section } = Astro.params;
       <h1>{directory.title}</h1>
       <p>{directory.description}</p>
     </header>
-    <div class="card-grid directory-grid">
-      {directory.entries.map(entry => (
-        <article class="card directory-card">
-          <p class="tagline">{entry.detail}</p>
-          <h2><a href={siteHref(entry.href)}>{entry.title} <span class="arrow" aria-hidden="true">{entry.href.startsWith('/') ? '→' : '↗'}</span></a></h2>
-          <p>{entry.description}</p>
-        </article>
-      ))}
+    <div class:list={{ 'community-layout': isCommunity }}>
+      {isCommunity && <CommunityCollage />}
+      <div class="card-grid directory-grid">
+        {directory.entries.map(entry => (
+          <article class="card directory-card">
+            <p class="tagline">{entry.detail}</p>
+            <h2><a href={siteHref(entry.href)}>{entry.title} <span class="arrow" aria-hidden="true">{entry.href.startsWith('/') ? '→' : '↗'}</span></a></h2>
+            <p>{entry.description}</p>
+          </article>
+        ))}
+      </div>
     </div>
-    {section === 'community' && <Hl7RussiaCard />}
+    {isCommunity && <Hl7RussiaCard />}
   </div>
 </Site>
+
+<style>
+  .community-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 36px);
+    align-items: start;
+  }
+
+  .community-layout .directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .community-layout .directory-card {
+    padding: 14px clamp(16px, 2vw, 24px);
+  }
+
+  .community-layout .directory-card h2 {
+    margin-block: 4px;
+    font-size: clamp(20px, 2.2vw, 24px);
+  }
+
+  @media (min-width: 821px) {
+    .community-layout {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    }
+
+    .community-layout .directory-grid {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+</style>
