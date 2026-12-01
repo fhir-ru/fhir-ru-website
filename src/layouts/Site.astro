@@ -26,7 +26,7 @@ const path = Astro.url.pathname;
       <div class="wrap header-inner">
         <a class="site-brand" href={siteHref('/')} aria-label="HL7 FHIR Россия — главная">
           <img src={fhirLogo.src} width={fhirLogo.width} height={fhirLogo.height} alt="" />
-          <span>Россия</span>
+          <span class="site-brand-caption"><span class="site-brand-label">Россия</span></span>
         </a>
         <nav class="desktop-menu" aria-label="Основное меню">
           {navigationGroups.map(({ label, links }) => (
