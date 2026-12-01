@@ -1,0 +1,110 @@
+name: Publish GitHub Pages preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages-preview
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check site
+        run: npm run check
+
+      - name: Build preview
+        env:
+          FHIR_SITE_BASE: /fhir-ru-website/
+        run: npm run build
+
+      - name: Save preview build
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: preview-dist
+          path: dist/
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out published build history
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: gh-pages
+
+      - name: Download preview build
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: preview-dist
+          path: ${{ runner.temp }}/preview-dist
+
+      - name: Record build in gh-pages
+        id: record
+        shell: bash
+        run: |
+          latest_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$latest_main" != "$GITHUB_SHA" ]]; then
+            echo "A newer main commit is available. Skipping this preview."
+            exit 0
+          fi
+
+          build_dir="$RUNNER_TEMP/preview-dist"
+          test -s "$build_dir/index.html"
+          touch "$build_dir/.nojekyll"
+          rsync --archive --delete --exclude='/.git' "$build_dir/" ./
+          git add --all
+          message="Publish preview from $GITHUB_SHA"
+          if ! git diff --cached --quiet || [[ "$(git log -1 --format=%s)" != "$message" ]]; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --allow-empty -m "$message"
+            git push origin HEAD:refs/heads/gh-pages
+          fi
+          echo "current=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload GitHub Pages artifact
+        if: steps.record.outputs.current == 'true'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preview-dist
+          include-hidden-files: true
+
+      - name: Deploy GitHub Pages
+        if: steps.record.outputs.current == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
